@@ -108,12 +108,15 @@ src/
 - Do not add new external integrations as ad-hoc API calls — they must be implemented as connectors in `src/connectors/` implementing `{ connect, test, disconnect, getStatus }`
 - Do not use `any` in TypeScript — use proper types or `unknown` with guards
 - Do not skip the guardrail — every AI call must go through `src/lib/ai/guardrail.ts`
+- Do not silently swallow errors in connector `testConnection()` — the `catch` block in `client.ts` must log `console.error(e)` before returning `false`, and the `catch` block in `index.ts` must also log `console.error(e)` before returning `'error'`; silent swallows make connector failures nearly impossible to diagnose
+- Do not invent new env var names without checking what the connector code actually reads — always verify the exact variable name used in `client.ts` before adding it to `.env.local` and `.env.example`
 
 **Always do these:**
 - Use `generateObject` with a Zod schema for any AI call that returns structured data (outlines, Yoast fields, recommendations, concepts)
 - Run the same scoring checks against AI-generated content before showing it to the user (self-verify)
 - Log token usage to `token_usage` table after every AI call
 - Use the connector interface for all external integrations
+- When a connector reports "error" status and the cause is unclear, add `console.error(e)` to the inner `catch` in `client.ts` and the outer `catch` in `index.ts` — the raw error message (e.g. a 403 from Google, a DNS failure, a 404 from WordPress) will appear in the `npm run dev` terminal and immediately identifies the root cause
 
 ---
 
@@ -178,6 +181,26 @@ npx tsc --noEmit                   # Type check without building
 
 # Build check
 npm run build                      # Verify production build compiles cleanly
+
+# Git maintenance
+git prune                          # Remove unreachable loose objects (safe, non-destructive)
+```
+
+---
+
+## Windows Dev Environment
+
+This project runs on Windows 11 with Git for Windows. Two environment-specific issues have already been resolved — do not undo them.
+
+**Line endings — `.gitattributes` is intentional.**
+Git on Windows emits `warning: LF will be replaced by CRLF` on every file touch if line endings are left unmanaged. The repo has a `.gitattributes` file with `* text=auto eol=lf` that forces LF on all text files. Do not remove or modify this file.
+
+**Subagent git commands — prefer `git -C` over `cd && git`.**
+Claude Code's permission system checks the full Bash command string against the allow list. A compound command like `cd "path" && git status` will be blocked unless `"Bash(cd*)"` is in the allow list, because the string no longer starts with `git`. To avoid this entirely, agents and scripts should use `git -C "/absolute/path" <command>` instead — this keeps `git` as the first token and works regardless of the allow list entry for `cd`.
+
+Example — preferred form:
+```bash
+git -C "c:/Users/Wons/Documents/Personal Work/Seraph-SEO" status
 ```
 
 ---
