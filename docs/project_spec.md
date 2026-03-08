@@ -483,7 +483,7 @@ WP_APP_PASSWORD=xxxx xxxx xxxx xxxx xxxx xxxx
 # Google Search Console
 GOOGLE_CLIENT_ID=...
 GOOGLE_CLIENT_SECRET=...
-GOOGLE_REDIRECT_URI=http://localhost:3000/api/gsc/auth
+GOOGLE_REDIRECT_URI=http://localhost:3000/api/gsc/auth  # Optional after first OAuth login; only needed during authorization code exchange
 GSC_SITE_URL=https://desaak.nl/
 GOOGLE_REFRESH_TOKEN=                             # Populated after first OAuth login
 

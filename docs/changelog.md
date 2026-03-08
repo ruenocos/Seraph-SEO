@@ -79,6 +79,11 @@ Format: `[version] - YYYY-MM-DD` with sections: Added, Changed, Fixed, Removed.
 - `CLAUDE.md` — AI assistant context and project conventions
 - `project_status.md` — current milestone tracker
 - `changelog.md` — this file
+- Issue Workflow section to `CLAUDE.md` — documents the fix → comment → test → commit → close sequence for GitHub issues
+
+### Fixed
+- WordPress connector used `WP_BASE_URL` env var name instead of `WP_URL` as documented in `.env.example` and `project_spec.md` — renamed throughout `src/connectors/wordpress/client.ts` (closes #1)
+- GSC OAuth2 client incorrectly required `GOOGLE_REDIRECT_URI` at all times — the variable is now optional and defaults to an empty string, as it is only needed during the initial authorization code exchange, not when authenticating with a stored refresh token (closes #2)
 
 ---
 

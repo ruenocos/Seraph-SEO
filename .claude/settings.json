@@ -44,7 +44,9 @@
       "Bash(cp seraph-seo-temp/eslint.config.mjs \"Personal Work/Seraph-SEO/eslint.config.mjs\")",
       "Bash(cp -r seraph-seo-temp/src \"Personal Work/Seraph-SEO/\")",
       "Bash(cp -r seraph-seo-temp/public \"Personal Work/Seraph-SEO/\")",
-      "Bash(node -e \"const ai = require\\(''ai''\\); console.log\\(Object.keys\\(ai\\)\\)\")"
+      "Bash(node -e \"const ai = require\\(''ai''\\); console.log\\(Object.keys\\(ai\\)\\)\")",
+      "Bash(gh issue:*)",
+      "Bash(gh auth status)"
     ],
     "ask": [
       "Bash(git push --force*)",

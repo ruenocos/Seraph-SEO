@@ -158,7 +158,7 @@ refactor: extract scoring logic into separate dimension files
 
 | Command | When to use |
 |---|---|
-| `/sync-docs` | Sync all documentation with the current codebase state — **run this before every commit** |
+| `/update-docs-and-commit` | **End of every session** — sync docs, update CLAUDE.md, update changelog, commit and push everything |
 
 ---
 
@@ -249,6 +249,18 @@ Docs rot fast. These are the rules for keeping them accurate:
 
 ---
 
+## Issue Workflow
+
+When working on a GitHub issue (via parallel agents or directly), follow this sequence in order:
+
+1. **Fix** — apply the code change
+2. **Comment on the issue** — describe what was wrong and what changed (`gh issue comment <n> --body "..."`)
+3. **Test** — run `npx tsc --noEmit`; verify the fix is sound before committing
+4. **Commit** — create a conventional commit scoped to the issue (e.g. `fix: correct WP_URL env var name — closes #1`)
+5. **Update the issue** — post a follow-up comment confirming the fix is committed and tests pass; then close the issue (`gh issue close <n>`)
+
+---
+
 ## Subagents
 
 Custom agents in `.claude/agents/`. Invoke via the Agent tool with `subagent_type` matching the agent name, or mention the agent by name in your request.
@@ -263,7 +275,7 @@ Custom agents in `.claude/agents/`. Invoke via the Agent tool with `subagent_typ
 
 ## Documentation
 
-> **Before every commit: run `/sync-docs`** to bring all docs in sync with the codebase, then run the `changelog-updater` subagent to log what changed.
+> **End of every session: run `/update-docs-and-commit`** — syncs all docs, updates CLAUDE.md for any structural changes, updates the changelog, and commits + pushes everything.
 
 | Document | Purpose |
 |---|---|
