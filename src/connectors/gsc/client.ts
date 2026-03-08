@@ -25,14 +25,16 @@ export interface GscSummary {
 export function getOAuth2Client() {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-  const redirectUri = process.env.GOOGLE_REDIRECT_URI;
 
-  if (!clientId || !clientSecret || !redirectUri) {
+  if (!clientId || !clientSecret) {
     throw new Error(
-      'Missing Google OAuth2 credentials — set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, and GOOGLE_REDIRECT_URI in .env.local'
+      'Missing Google OAuth2 credentials — set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.local'
     );
   }
 
+  // GOOGLE_REDIRECT_URI is only required during the initial authorization code
+  // flow. When authenticating with a refresh token it can be omitted.
+  const redirectUri = process.env.GOOGLE_REDIRECT_URI ?? '';
   const oauth2Client = new google.auth.OAuth2(clientId, clientSecret, redirectUri);
 
   const refreshToken = process.env.GOOGLE_REFRESH_TOKEN;
