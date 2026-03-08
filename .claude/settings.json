@@ -1,0 +1,73 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git push)",
+      "Bash(git push origin*)",
+      "Bash(git checkout -b*)",
+      "Bash(git checkout *)",
+      "Bash(git branch)",
+      "Bash(git branch *)",
+      "Bash(git fetch*)",
+      "Bash(git merge --no-ff*)",
+      "Bash(git stash*)",
+      "Bash(git tag*)",
+      "Bash(npm run dev*)",
+      "Bash(npm run build*)",
+      "Bash(npm run lint*)",
+      "Bash(npm install*)",
+      "Bash(npm ci)",
+      "Bash(npx tsc*)",
+      "Bash(npx drizzle-kit*)",
+      "Bash(npx playwright*)",
+      "Bash(npx shadcn*)",
+      "Bash(npx create-next-app*)",
+      "Bash(mkdir*)",
+      "Bash(mv *)",
+      "Bash(ls*)",
+      "Bash(curl http://localhost*)",
+      "Bash(cat .env.example)",
+      "Bash(gh pr create*)",
+      "Bash(gh pr view*)",
+      "Bash(gh issue*)",
+      "Bash(gh release*)",
+      "Bash(cp seraph-seo-temp/package.json \"Personal Work/Seraph-SEO/package.json\")",
+      "Bash(cp seraph-seo-temp/package-lock.json \"Personal Work/Seraph-SEO/package-lock.json\")",
+      "Bash(cp seraph-seo-temp/tsconfig.json \"Personal Work/Seraph-SEO/tsconfig.json\")",
+      "Bash(cp seraph-seo-temp/next.config.ts \"Personal Work/Seraph-SEO/next.config.ts\")",
+      "Bash(cp seraph-seo-temp/next-env.d.ts \"Personal Work/Seraph-SEO/next-env.d.ts\")",
+      "Bash(cp seraph-seo-temp/postcss.config.mjs \"Personal Work/Seraph-SEO/postcss.config.mjs\")",
+      "Bash(cp seraph-seo-temp/eslint.config.mjs \"Personal Work/Seraph-SEO/eslint.config.mjs\")",
+      "Bash(cp -r seraph-seo-temp/src \"Personal Work/Seraph-SEO/\")",
+      "Bash(cp -r seraph-seo-temp/public \"Personal Work/Seraph-SEO/\")",
+      "Bash(node -e \"const ai = require\\(''ai''\\); console.log\\(Object.keys\\(ai\\)\\)\")"
+    ],
+    "ask": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -f*)",
+      "Bash(git rebase*)",
+      "Bash(git branch -D*)",
+      "Bash(rm -rf*)",
+      "Bash(rm -r*)",
+      "Bash(del /s*)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Wons\\Documents\\Personal Work\\Seraph-SEO\\.claude",
+      "c:\\Users\\Wons\\Documents\\Personal Work\\Seraph-SEO\\src\\app\\api\\wordpress\\posts",
+      "c:\\Users\\Wons\\Documents\\Personal Work\\Seraph-SEO\\src\\app\\api\\audit\\[postId]",
+      "c:\\Users\\Wons\\Documents\\Personal Work\\Seraph-SEO\\src\\app\\audit"
+    ]
+  },
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "feature-dev@claude-plugins-official": true,
+    "compound-engineering@compound-engineering-plugin": true,
+    "commit-commands@claude-plugins-official": true
+  }
+}
