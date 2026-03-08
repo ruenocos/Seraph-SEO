@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git status)",
+      "Bash(cd*)",
+      "Bash(git status*)",
       "Bash(git log*)",
       "Bash(git diff*)",
       "Bash(git add*)",
