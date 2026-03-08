@@ -68,15 +68,7 @@ All MVP milestone items are implemented. The app is ready for credential wiring 
 
 ## What's Next
 
-MVP code is complete. The next steps are operational (not code):
-
-1. **Create WordPress Application Password** — WP Admin → Users → [your user] → Application Passwords → create one for `seraph-seo-bot`
-2. **Add Yoast `show_in_rest` snippet** — add to `functions.php` or a micro-plugin so Yoast meta fields are readable/writable via WP REST API
-3. **Create Google Cloud OAuth app** — GCP Console → APIs & Services → Credentials → OAuth 2.0 Client ID (Web Application), add `http://localhost:3000/api/gsc/auth` as redirect URI
-4. **Fill `.env.local`** — add WP_URL, WP_USERNAME, WP_APP_PASSWORD, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, ANTHROPIC_API_KEY
-5. **Authorize GSC** — visit `http://localhost:3000/api/gsc/auth` in browser to complete OAuth flow and write GOOGLE_REFRESH_TOKEN to `.env.local`
-6. **Verify connectors** — `curl http://localhost:3000/api/settings/connectors` should return `{ "wordpress": "ok", "gsc": "ok", "ai": "ok" }`
-7. **Run first audit** — visit `/audit`, click "Re-sync", wait 60s for the scheduler to process
+MVP is live and connectors are wired up. Next up is **V1 — Keyword Strategy Module** (first of three V1 features).
 
 ---
 
@@ -84,7 +76,7 @@ MVP code is complete. The next steps are operational (not code):
 
 | Item | Status |
 |---|---|
-| WordPress Application Password created for De Saak | Pending — operational |
-| Google Search Console OAuth app created in GCP | Pending — operational |
-| Yoast `show_in_rest` snippet added to WP `functions.php` | Pending — operational |
-| Anthropic API key provisioned | Pending — operational |
+| WordPress Application Password created for De Saak | Done |
+| Google Search Console OAuth app created in GCP | Done |
+| Yoast `show_in_rest` snippet added to WP `functions.php` | Unconfirmed — needs verification |
+| Anthropic API key provisioned | Done |
