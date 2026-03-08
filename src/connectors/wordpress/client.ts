@@ -50,7 +50,7 @@ export function getAuthHeader(): { Authorization: string } {
 }
 
 function getBaseUrl(): string {
-  return getEnvVar('WP_BASE_URL').replace(/\/$/, '');
+  return getEnvVar('WP_URL').replace(/\/$/, '');
 }
 
 async function wpFetch<T>(path: string, options?: RequestInit): Promise<T> {
@@ -66,7 +66,7 @@ async function wpFetch<T>(path: string, options?: RequestInit): Promise<T> {
 
   if (!response.ok) {
     throw new Error(
-      `WordPress API error ${response.status} ${response.statusText} for ${path} — check WP_BASE_URL and WP_APP_PASSWORD in .env.local`
+      `WordPress API error ${response.status} ${response.statusText} for ${path} — check WP_URL and WP_APP_PASSWORD in .env.local`
     );
   }
 

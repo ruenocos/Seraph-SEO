@@ -185,7 +185,7 @@ export default function GeneratePage() {
       if (!res.ok) {
         setError(
           data.error ??
-            'WordPress publish failed — check WP_APP_PASSWORD and WP_BASE_URL in .env.local.'
+            'WordPress publish failed — check WP_APP_PASSWORD and WP_URL in .env.local.'
         );
         return;
       }

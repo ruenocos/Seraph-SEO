@@ -476,7 +476,7 @@ Fields read and written via WP REST API (`/wp-json/wp/v2/posts/[id]` `meta` obje
 
 ```bash
 # WordPress
-WP_BASE_URL=https://desaak.nl
+WP_URL=https://desaak.nl
 WP_USERNAME=seraph-seo-bot
 WP_APP_PASSWORD=xxxx xxxx xxxx xxxx xxxx xxxx
 

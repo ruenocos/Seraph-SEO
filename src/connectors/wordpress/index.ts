@@ -8,7 +8,7 @@ const wordpressConnector: Connector = {
   },
   async test(): Promise<ConnectorStatus> {
     if (
-      !process.env.WP_BASE_URL ||
+      !process.env.WP_URL ||
       !process.env.WP_USERNAME ||
       !process.env.WP_APP_PASSWORD
     ) {
